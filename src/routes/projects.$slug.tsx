@@ -1,7 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { AlertTriangle, ArrowLeft, Check } from "lucide-react";
 import { getProject } from "@/data/projects";
-import { ProjectMark } from "@/components/site/ProjectMark";
 import { StatusBadge } from "@/components/site/StatusBadge";
 import { meta } from "@/components/site/PageIntro";
 
@@ -55,7 +54,11 @@ function ProjectDetail() {
         <h1 className="mt-4 font-serif text-5xl tracking-tight sm:text-6xl">{p.name}</h1>
         <p className="mt-4 max-w-2xl text-xl text-muted-foreground">{p.tagline}</p>
       </header>
-      <div className="mt-10"><ProjectMark name={p.name} category={p.category} size="lg" /></div>
+
+      <figure className="mt-10 overflow-hidden rounded-2xl border border-border bg-muted shadow-soft">
+        <img src={p.image} alt={p.imageAlt} loading="eager" decoding="async" className="aspect-[16/7] w-full object-cover" />
+        <figcaption className="border-t border-border bg-surface px-4 py-3 text-xs text-muted-foreground">{p.imageAlt}</figcaption>
+      </figure>
 
       {p.notes && p.notes.length > 0 && (
         <aside aria-label="Project notes" className="mt-10 flex gap-3 rounded-lg border border-status-concept/30 bg-muted p-4 text-sm">
