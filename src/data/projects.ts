@@ -24,6 +24,8 @@ export interface Project {
   slug: string;
   name: string;
   tagline: string;
+  image: string;
+  imageAlt: string;
   category: Category;
   status: ProjectStatus;
   /** Extra status wording shown next to the badge, e.g. "Infrastructure" */
@@ -50,6 +52,8 @@ export const projects: Project[] = [
     slug: "resolutions",
     name: "Resolutions",
     tagline: "A goals and resolutions companion built around daily check-ins.",
+    image: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1200&q=85",
+    imageAlt: "Notebook and laptop on a bright desk, representing planning and personal goals",
     category: "Productivity",
     status: "In development",
     featured: true,
@@ -75,6 +79,8 @@ export const projects: Project[] = [
     slug: "examflow",
     name: "ExamFlow",
     tagline: "Examination and education management for multiple schools.",
+    image: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1200&q=85",
+    imageAlt: "Bright classroom with desks and a teaching board",
     category: "Education",
     status: "In development",
     featured: true,
@@ -99,6 +105,8 @@ export const projects: Project[] = [
     slug: "6pin",
     name: "6PIN",
     tagline: "An Android messaging app focused on private communication.",
+    image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=85",
+    imageAlt: "People collaborating with mobile devices and a laptop",
     category: "Communication",
     status: "In development",
     featured: true,
@@ -119,6 +127,8 @@ export const projects: Project[] = [
     slug: "hermes-ai",
     name: "Hermes AI",
     tagline: "Personal AI-agent and automation infrastructure.",
+    image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=85",
+    imageAlt: "Abstract digital artificial intelligence visualization",
     category: "AI & Infrastructure",
     status: "Experimental",
     statusNote: "Infrastructure",
@@ -138,6 +148,8 @@ export const projects: Project[] = [
     slug: "sabiscore",
     name: "SabiScore",
     tagline: "An educational assessment and scoring app concept.",
+    image: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1200&q=85",
+    imageAlt: "Student desk with books and study materials",
     category: "Education",
     status: "Concept",
     statusNote: "Early project",
@@ -155,6 +167,8 @@ export const projects: Project[] = [
     slug: "hardware-experiments",
     name: "Hardware & Experiments",
     tagline: "Practical electronics, networking and DIY technology experiments.",
+    image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=85",
+    imageAlt: "Close-up of an electronic circuit board",
     category: "Hardware & Experiments",
     status: "Exploring",
     featured: false,
