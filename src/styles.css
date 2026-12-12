@@ -180,3 +180,38 @@
     linear-gradient(90deg, var(--color-border) 1px, transparent 1px);
   background-size: 32px 32px;
 }
+
+/* Soft, atmospheric page backgrounds — decorative only, with no layout changes. */
+body {
+  background-image:
+    radial-gradient(ellipse at 8% 2%, oklch(0.91 0.055 78 / 0.22), transparent 34rem),
+    radial-gradient(ellipse at 94% 28%, oklch(0.91 0.045 250 / 0.16), transparent 38rem);
+  background-attachment: fixed;
+}
+
+.hero-backdrop {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 14% 8%, oklch(0.92 0.065 78 / 0.62), transparent 54%),
+    radial-gradient(ellipse at 88% 68%, oklch(0.91 0.055 250 / 0.38), transparent 48%),
+    linear-gradient(135deg, oklch(0.99 0.006 88), var(--color-background) 58%, oklch(0.97 0.012 245));
+}
+
+.dark body {
+  background-image:
+    radial-gradient(ellipse at 8% 2%, oklch(0.34 0.045 78 / 0.18), transparent 34rem),
+    radial-gradient(ellipse at 94% 28%, oklch(0.34 0.05 250 / 0.16), transparent 38rem);
+}
+
+.dark .hero-backdrop {
+  background:
+    radial-gradient(ellipse at 14% 8%, oklch(0.34 0.055 78 / 0.24), transparent 54%),
+    radial-gradient(ellipse at 88% 68%, oklch(0.34 0.055 250 / 0.2), transparent 48%),
+    linear-gradient(135deg, oklch(0.17 0.035 265), var(--color-background) 58%, oklch(0.16 0.035 245));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    background-attachment: scroll;
+  }
+}
