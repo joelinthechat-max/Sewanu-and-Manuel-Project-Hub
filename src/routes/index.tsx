@@ -15,7 +15,7 @@ function Index() {
   const featured = projects.filter((p) => p.featured);
   return (
     <>
-      <section className="relative overflow-hidden border-b border-border">
+      <section className="hero-backdrop relative overflow-hidden border-b border-border">
         <div aria-hidden="true" className="grid-paper absolute inset-0 opacity-50 [mask-image:radial-gradient(ellipse_at_top_right,black_10%,transparent_65%)]" />
         <div className="relative mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
           <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_.95fr]">
