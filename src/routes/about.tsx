@@ -1,8 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { meta, PageIntro, Placeholder } from "@/components/site/PageIntro";
+import { canonicalLink, meta, PageIntro, Placeholder } from "@/components/site/PageIntro";
 
 export const Route = createFileRoute("/about")({
-  head: () => ({ meta: meta("About — Sewanu and Manuel Project Hub", "About the collaboration between Sewanu and Manuel.") }),
+  head: () => ({ meta: meta("About — Sewanu and Manuel Project Hub", "About the collaboration between Sewanu and Manuel."), links: canonicalLink("/about") }),
   component: About,
 });
 
