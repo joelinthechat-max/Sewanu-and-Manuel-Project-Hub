@@ -3,11 +3,11 @@ import { ArrowRight } from "lucide-react";
 import { projects } from "@/data/projects";
 import { site } from "@/data/site";
 import { ProjectCard } from "@/components/site/ProjectCard";
-import { meta } from "@/components/site/PageIntro";
+import { canonicalLink, meta } from "@/components/site/PageIntro";
 import { buttonVariants } from "@/components/ui/button";
 
 export const Route = createFileRoute("/")({
-  head: () => ({ meta: meta(site.name, site.description) }),
+  head: () => ({ meta: meta(site.name, site.description), links: canonicalLink("/") }),
   component: Index,
 });
 
