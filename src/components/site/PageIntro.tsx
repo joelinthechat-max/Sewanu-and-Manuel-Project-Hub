@@ -20,11 +20,19 @@ export function Placeholder({ children }: { children: ReactNode }) {
   );
 }
 
-export const meta = (title: string, description: string) => [
-  { title },
-  { name: "description", content: description },
-  { property: "og:title", content: title },
-  { property: "og:description", content: description },
-  { property: "og:type", content: "website" },
-  { name: "twitter:card", content: "summary_large_image" },
-];
+const siteUrl = (import.meta.env.VITE_SITE_URL || "https://sewanuxmanuel.whatiwant.com").replace(/\/+$/, "");
+
+export const meta = (title: string, description: string, path = "/") => {
+  const canonicalUrl = new URL(path, siteUrl).toString();
+
+  return [
+    { title },
+    { name: "description", content: description },
+    { name: "robots", content: "index, follow, max-image-preview:large" },
+    { property: "og:title", content: title },
+    { property: "og:description", content: description },
+    { property: "og:type", content: "website" },
+    { property: "og:url", content: canonicalUrl },
+    { name: "twitter:card", content: "summary" },
+  ];
+};
