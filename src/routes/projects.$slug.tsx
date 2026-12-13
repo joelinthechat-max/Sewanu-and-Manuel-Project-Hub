@@ -2,7 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { AlertTriangle, ArrowLeft, Check } from "lucide-react";
 import { getProject } from "@/data/projects";
 import { StatusBadge } from "@/components/site/StatusBadge";
-import { meta } from "@/components/site/PageIntro";
+import { canonicalLink, meta } from "@/components/site/PageIntro";
 
 export const Route = createFileRoute("/projects/$slug")({
   loader: ({ params }) => {
@@ -12,8 +12,9 @@ export const Route = createFileRoute("/projects/$slug")({
   },
   head: ({ loaderData }) => ({
     meta: loaderData
-      ? meta(`${loaderData.project.name} — Sewanu and Manuel Project Hub`, loaderData.project.tagline)
+      ? meta(`${loaderData.project.name} — Sewanu and Manuel Project Hub`, loaderData.project.tagline, `/projects/${loaderData.project.slug}`)
       : [{ title: "Project not found" }, { name: "robots", content: "noindex" }],
+    links: loaderData ? canonicalLink(`/projects/${loaderData.project.slug}`) : [],
   }),
   notFoundComponent: () => (
     <div className="mx-auto max-w-6xl px-5 py-24 sm:px-8">

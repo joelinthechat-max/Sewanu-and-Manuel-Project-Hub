@@ -3,7 +3,7 @@ import { Search } from "lucide-react";
 import { z } from "zod";
 import { categories, filterProjects, projects } from "@/data/projects";
 import { ProjectCard } from "@/components/site/ProjectCard";
-import { meta, PageIntro } from "@/components/site/PageIntro";
+import { canonicalLink, meta, PageIntro } from "@/components/site/PageIntro";
 
 const searchSchema = z.object({
   q: z.string().optional().catch(undefined),
@@ -14,6 +14,7 @@ export const Route = createFileRoute("/projects/")({
   validateSearch: searchSchema,
   head: () => ({
     meta: meta("Projects — Sewanu and Manuel Project Hub", "Browse and filter technology projects across education, productivity, communication, AI and hardware."),
+    links: canonicalLink("/projects"),
   }),
   component: ProjectsPage,
 });

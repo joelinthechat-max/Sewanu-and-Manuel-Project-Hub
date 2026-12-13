@@ -77,18 +77,16 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
-    // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Sewanu and Manuel Project Hub" },
-      { name: "description", content: "Technology projects by Sewanu and Manuel. Building technology. Solving problems." },
+      { title: "Sewanu and Manuel Project Hub — Technology Projects" },
+      { name: "description", content: "Explore technology projects by Sewanu and Manuel across education, productivity, communication, AI infrastructure and hardware." },
+      { name: "robots", content: "index, follow, max-image-preview:large" },
       { property: "og:title", content: "Sewanu and Manuel Project Hub" },
-      { property: "og:description", content: "Technology projects by Sewanu and Manuel. Building technology. Solving problems." },
+      { property: "og:description", content: "Explore technology projects by Sewanu and Manuel across education, productivity, communication, AI infrastructure and hardware." },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:card", content: "summary" },
     ],
     links: [
       {
@@ -115,6 +113,18 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="en">
       <head>
         <HeadContent />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              name: "Sewanu and Manuel Project Hub",
+              description: "A public showcase of technology projects by Sewanu and Manuel.",
+              url: (import.meta.env.VITE_SITE_URL || "https://sewanuxmanuel.whatiwant.com").replace(/\/+$/, ""),
+            }),
+          }}
+        />
       </head>
       <body>
         {children}
