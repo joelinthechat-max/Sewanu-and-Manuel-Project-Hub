@@ -36,3 +36,7 @@ export const meta = (title: string, description: string, path = "/") => {
     { name: "twitter:card", content: "summary" },
   ];
 };
+
+export const canonicalLink = (path = "/") => [
+  { rel: "canonical", href: new URL(path, siteUrl).toString() },
+];
