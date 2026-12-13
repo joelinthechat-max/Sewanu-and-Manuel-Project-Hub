@@ -13,7 +13,8 @@ const searchSchema = z.object({
 export const Route = createFileRoute("/projects/")({
   validateSearch: searchSchema,
   head: () => ({
-    meta: meta("Projects — Sewanu and Manuel Project Hub", "Browse and filter technology projects across education, productivity, communication, AI and hardware."),\n    links: canonicalLink("/projects"),
+    meta: meta("Projects — Sewanu and Manuel Project Hub", "Browse and filter technology projects across education, productivity, communication, AI and hardware."),
+    links: canonicalLink("/projects"),
   }),
   component: ProjectsPage,
 });
