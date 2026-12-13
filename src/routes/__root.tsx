@@ -121,7 +121,7 @@ function RootShell({ children }: { children: ReactNode }) {
               "@type": "WebSite",
               name: "Sewanu and Manuel Project Hub",
               description: "A public showcase of technology projects by Sewanu and Manuel.",
-              url: (import.meta.env.VITE_SITE_URL || "https://sewanuxmanuel.whatiwant.com").replace(/\\/+$/, ""),
+              url: (import.meta.env.VITE_SITE_URL || "https://sewanuxmanuel.whatiwant.com").replace(/\/+$/, ""),
             }),
           }}
         />
